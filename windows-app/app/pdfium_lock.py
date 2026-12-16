@@ -1,15 +1,1 @@
-"""Eine Sperre für alle PDFium-Aufrufe im Prozess der App.
-
-PDFium (pypdfium2) ist nicht threadsicher – auch nicht für verschiedene Dokumente, weil
-Schriften und Zwischenspeicher global sind. Vorschau der Vertragsübersichten, Erzeugen der PDF
-und der PDF Reader/Editor rufen PDFium deshalb nur unter dieser Sperre auf. Sie ist wieder-
-eintrittsfähig: Ein Aufruf, der sie schon hält, darf sie erneut nehmen.
-
-»PDF reparieren« braucht sie nicht – die Reparatur läuft in einem eigenen Prozess.
-"""
-
-from __future__ import annotations
-
-import threading
-
-PDFIUM_LOCK = threading.RLock()
+IiIiRWluZSBTcGVycmUgZsO8ciBhbGxlIFBERml1bS1BdWZydWZlIGltIFByb3plc3MgZGVyIEFwcC4KClBERml1bSAocHlwZGZpdW0yKSBpc3QgbmljaHQgdGhyZWFkc2ljaGVyIOKAkyBhdWNoIG5pY2h0IGbDvHIgdmVyc2NoaWVkZW5lIERva3VtZW50ZSwgd2VpbApTY2hyaWZ0ZW4gdW5kIFp3aXNjaGVuc3BlaWNoZXIgZ2xvYmFsIHNpbmQuIFZvcnNjaGF1IHVuZCBFcnpldWdlbiBkZXIgVmVydHJhZ3PDvGJlcnNpY2h0ZW4KcnVmZW4gUERGaXVtIGRlc2hhbGIgbnVyIHVudGVyIGRpZXNlciBTcGVycmUgYXVmLiBTaWUgaXN0IHdpZWRlci0KZWludHJpdHRzZsOkaGlnOiBFaW4gQXVmcnVmLCBkZXIgc2llIHNjaG9uIGjDpGx0LCBkYXJmIHNpZSBlcm5ldXQgbmVobWVuLgoKwrtQREYgcmVwYXJpZXJlbsKrIGJyYXVjaHQgc2llIG5pY2h0IOKAkyBkaWUgUmVwYXJhdHVyIGzDpHVmdCBpbiBlaW5lbSBlaWdlbmVuIFByb3plc3MuCiIiIgoKZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IHRocmVhZGluZwoKUERGSVVNX0xPQ0sgPSB0aHJlYWRpbmcuUkxvY2soKQo=
